@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — QR Scan</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1219;
+      --surface: #1a1f2e;
+      --border: #2a2f3e;
+      --accent: #4f8ef7;
+      --text: #e8eaf0;
+      --muted: #8b90a0;
+      --radius: 12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    header span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    nav a.active {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79,142,247,0.12), rgba(79,142,247,0.04));
+      border: 1px solid rgba(79,142,247,0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .contact-card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card a.btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+
+    .contact-card a.btn:hover {
+      opacity: 0.85;
+    }
+
+    h2.section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 300;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-item .answer {
+      padding: 0 20px 18px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .faq-item .answer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .faq-item .answer ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .faq-item .answer ul li {
+      padding: 4px 0 4px 18px;
+      position: relative;
+    }
+
+    .faq-item .answer ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .spacer { margin-bottom: 36px; }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .page-title { font-size: 24px; }
+      .contact-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">&#x1F4F7;</div>
+  <div>
+    <h1>QR Scan</h1>
+    <span>QR &amp; Barcode Reader</span>
+  </div>
+  <nav>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html" class="active">Support</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="page-title">Support</h1>
+  <p class="subtitle">We're here to help. Browse common questions below or reach out directly.</p>
+
+  <div class="contact-card">
+    <div class="contact-icon">✉️</div>
+    <div>
+      <h2>Contact Us</h2>
+      <p>Can't find an answer below? Send us an email and we'll get back to you within 24–48 hours.</p>
+      <a href="mailto:appcraft.dev1@gmail.com" class="btn">appcraft.dev1@gmail.com</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <details class="faq-item">
+    <summary>How many scans can I do for free?</summary>
+    <div class="answer">
+      Free users can scan up to 5 QR codes or barcodes per day. After reaching the daily limit, you'll be prompted to upgrade to Pro for unlimited scanning.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>What is QR Scan Pro and what does it include?</summary>
+    <div class="answer">
+      QR Scan Pro unlocks the full feature set:
+      <ul>
+        <li>Unlimited scanning</li>
+        <li>URL Safety Check (powered by Google Safe Browsing)</li>
+        <li>Custom QR code styling (colors, gradients, logos, styles)</li>
+        <li>All 13+ QR generator content types</li>
+        <li>Folders, tags, and notes for scan history</li>
+        <li>Batch scanning with CSV/PDF export</li>
+        <li>PDF document scanning (extract all QR codes from a PDF)</li>
+        <li>Product &amp; nutrition lookup for barcodes</li>
+        <li>iCloud sync across all your devices</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do I start the free trial?</summary>
+    <div class="answer">
+      Tap "Upgrade to Pro" in the app (from Settings or any Pro feature). Select a plan — all plans include a 3-day free trial. You won't be charged until the trial ends, and you can cancel anytime from your iPhone's Settings → Apple ID → Subscriptions.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do I cancel my subscription?</summary>
+    <div class="answer">
+      QR Scan subscriptions are managed entirely by Apple. To cancel, go to your iPhone's <strong>Settings → [Your Name] → Subscriptions → QR Scan</strong> and tap Cancel Subscription. Your Pro access will continue until the end of the current billing period.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>I already paid — how do I restore my purchase?</summary>
+    <div class="answer">
+      Open QR Scan → Settings → tap "Restore Purchases" at the bottom of the upgrade screen. Make sure you're signed in with the same Apple ID used for the original purchase.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>How does PDF scanning work?</summary>
+    <div class="answer">
+      QR Scan can scan QR codes and barcodes embedded in PDF files. Tap the PDF button on the scanner screen, pick any PDF from your device or iCloud Drive, and the app will automatically analyse every page and extract all codes found. This is a Pro feature.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>What is URL Safety Check?</summary>
+    <div class="answer">
+      When you scan a URL, QR Scan Pro automatically checks it against Google's Safe Browsing database to detect phishing, malware, and dangerous sites before you open them. A green shield means safe, yellow means unverified, and red means dangerous — you'll see a warning before proceeding.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>How does iCloud Sync work?</summary>
+    <div class="answer">
+      Pro subscribers can enable iCloud Sync in Settings. Once enabled, your scan history, folders, favorites, and generated QR codes automatically sync across all your Apple devices signed into the same iCloud account. Your data is stored in your private iCloud account — we cannot access it.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>The scanner isn't working. What should I try?</summary>
+    <div class="answer">
+      <ul>
+        <li>Make sure QR Scan has camera permission: iPhone Settings → QR Scan → Camera → On</li>
+        <li>Try cleaning your camera lens</li>
+        <li>Ensure the QR code is well-lit and fully in frame</li>
+        <li>Use the flashlight button in low-light conditions</li>
+        <li>If scanning from an image, use the Gallery button instead</li>
+        <li>Force-quit and reopen the app</li>
+      </ul>
+      If the issue persists, contact us at <a href="mailto:appcraft.dev1@gmail.com">appcraft.dev1@gmail.com</a>.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do I delete my scan history?</summary>
+    <div class="answer">
+      In the History tab, swipe left on any scan to delete it. To delete multiple scans at once, tap the select icon (top right) to enter multi-select mode, choose your scans, then tap Delete. Uninstalling the app removes all locally stored data.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Is my scan data shared with anyone?</summary>
+    <div class="answer">
+      No. Your scan history is stored locally on your device (and in your personal iCloud if sync is enabled). We do not have access to your scanned content. See our <a href="privacy.html">Privacy Policy</a> for full details.
+    </div>
+  </details>
+
+  <div class="spacer"></div>
+
+  <div class="contact-card">
+    <div class="contact-icon">💬</div>
+    <div>
+      <h2>Still need help?</h2>
+      <p>Email us with your device model, iOS version, and a description of the issue. We typically respond within 24–48 hours.</p>
+      <a href="mailto:appcraft.dev1@gmail.com" class="btn">Email Support</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 QR Scan. All rights reserved. &nbsp;&middot;&nbsp;
+  <a href="privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp;
+  <a href="support.html">Support</a>
+</footer>
+
+</body>
+</html>
